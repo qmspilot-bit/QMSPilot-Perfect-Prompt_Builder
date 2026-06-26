@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111F" />
+  <meta name="description" content="Perfect Prompt Studio by QMSPilot helps users build high-quality AI prompts for business, content, quality, operations, and productivity." />
+  <title>Perfect Prompt Studio | Powered by QMSPilot</title>
+  <style>
+    :root {
+      --bg: #07111F;
+      --bg-2: #0F1B2D;
+      --panel: #111827;
+      --panel-2: #172337;
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #f8fafc;
+      --text-dark: #0f172a;
+      --muted: #94a3b8;
+      --muted-dark: #64748b;
+      --border: rgba(226, 232, 240, 0.16);
+      --border-light: #e2e8f0;
+      --blue: #2563EB;
+      --blue-2: #1d4ed8;
+      --cyan: #06B6D4;
+      --green: #16A34A;
+      --amber: #F59E0B;
+      --red: #dc2626;
+      --shadow: 0 24px 70px rgba(2, 8, 23, .34);
+      --shadow-soft: 0 14px 34px rgba(15, 23, 42, .10);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1240px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(6, 182, 212, .22), transparent 34rem),
+        radial-gradient(circle at top right, rgba(37, 99, 235, .22), transparent 34rem),
+        linear-gradient(180deg, #07111F 0%, #0b1627 48%, #07111F 100%);
+      min-height: 100vh;
+      padding-bottom: calc(98px + var(--safe-bottom));
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 18px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, .76);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img {
+      height: 38px;
+      width: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 5px 9px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.20);
+    }
+    .brand-copy { min-width: 0; }
+    .brand-title { font-weight: 850; letter-spacing: -.03em; white-space: nowrap; }
+    .brand-sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .pill, .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: #dbeafe;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .pro-badge { color: #fef3c7; border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.12); }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+      user-select: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      box-shadow: 0 14px 28px rgba(37, 99, 235, .32);
+    }
+    .btn-primary:hover { box-shadow: 0 18px 36px rgba(37, 99, 235, .42); }
+    .btn-dark { color: #fff; background: #0f172a; border: 1px solid rgba(255,255,255,.10); }
+    .btn-light { color: var(--text-dark); background: #fff; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); }
+    .btn-ghost { color: #e2e8f0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+    .btn-danger { color: #fff; background: var(--red); }
+    .btn-small { min-height: 36px; padding: 8px 11px; border-radius: 11px; font-size: 13px; }
+    .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .hero {
+      padding: 42px 0 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 14% 10%, rgba(6,182,212,.28), transparent 22rem), radial-gradient(circle at 94% 18%, rgba(37,99,235,.30), transparent 22rem);
+      pointer-events: none;
+      opacity: .9;
+    }
+    .hero-card > * { position: relative; }
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: .95;
+      letter-spacing: -.065em;
+    }
+    .lead {
+      color: #cbd5e1;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.55;
+      max-width: 760px;
+      margin: 0 0 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .stat {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(2, 8, 23, .28);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .stat b { display: block; font-size: 23px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .side-card {
+      background: #fff;
+      color: var(--text-dark);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 100%;
+    }
+    .score-card {
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .score-head { display:flex; justify-content:space-between; gap: 12px; align-items:flex-start; }
+    .score-number { font-size: 54px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+    .score-label { color: var(--blue); font-weight: 900; margin-top: 4px; }
+    .bar { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 18px 0 12px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: inherit; transition: width .25s ease; }
+    .tip { color: var(--muted-dark); line-height: 1.45; font-size: 14px; }
+    .mini-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fff;
+    }
+    .mini b { display: block; font-size: 20px; }
+    .mini span { color: var(--muted-dark); font-size: 12px; font-weight: 700; }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+      gap: 22px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    .card {
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text-dark);
+      border: 1px solid rgba(226, 232, 240, .95);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .card.dark {
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(17,24,39,.96), rgba(15, 27, 45, .96));
+      border-color: var(--border);
+    }
+    .card-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .dark .card-head { border-color: var(--border); }
+    .card-head h2, .section-title h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
+    .card-head p, .section-title p { margin: 4px 0 0; color: var(--muted-dark); font-size: 14px; line-height: 1.4; }
+    .dark .card-head p { color: var(--muted); }
+    .card-body { padding: 22px; }
+
+    details {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      background: #fff;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details[open] { box-shadow: 0 12px 30px rgba(15,23,42,.06); }
+    summary {
+      padding: 17px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
+    details[open] summary:after { content: "–"; }
+    .fieldset { padding: 0 18px 18px; }
+    .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 15px; }
+    label { display: block; font-weight: 850; margin-bottom: 7px; color: #1e293b; font-size: 14px; }
+    .help { color: var(--muted-dark); font-size: 12px; line-height: 1.35; margin: 6px 0 0; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-dark);
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 12px 13px;
+      outline: none;
+      transition: border .15s ease, box-shadow .15s ease;
+    }
+    textarea { min-height: 110px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,.13); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    .chip {
+      border: 1px solid #dbeafe;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .chip:hover { background: #dbeafe; }
+    .chip.pro-lock { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .template-card {
+      border: 1px solid var(--border-light);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      min-height: 96px;
+      transition: transform .15s ease, border .15s ease, box-shadow .15s ease;
+    }
+    .template-card:hover { transform: translateY(-1px); border-color: #bfdbfe; box-shadow: 0 12px 24px rgba(37,99,235,.10); }
+    .template-card b { display:block; margin-bottom: 6px; color: #0f172a; }
+    .template-card span { display:block; color: var(--muted-dark); font-size: 12px; line-height: 1.35; }
+
+    .output-box {
+      min-height: 430px;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 18px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 14px;
+      overflow: auto;
+      max-height: 650px;
+    }
+    .empty-output { color: #94a3b8; display: grid; place-items:center; min-height: 390px; text-align:center; }
+    .side-stack { display: grid; gap: 18px; position: sticky; top: 82px; }
+    .action-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-grid .wide { grid-column: 1 / -1; }
+
+    .library-list { display:grid; gap: 10px; margin-top: 14px; max-height: 380px; overflow: auto; padding-right: 2px; }
+    .library-item {
+      border: 1px solid rgba(226,232,240,.92);
+      background: #fff;
+      border-radius: 16px;
+      padding: 13px;
+    }
+    .library-item h3 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.02em; }
+    .library-item p { margin: 0 0 10px; color: var(--muted-dark); font-size: 12px; line-height: 1.35; }
+    .library-actions { display:flex; flex-wrap:wrap; gap: 8px; }
+    .empty-state {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted-dark);
+      line-height: 1.45;
+    }
+
+    .upgrade {
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .price-card {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card.featured { border-color: rgba(6,182,212,.55); box-shadow: 0 0 0 1px rgba(6,182,212,.25) inset; }
+    .price-card h3 { margin: 0 0 8px; }
+    .price { font-size: 34px; font-weight: 950; letter-spacing: -.055em; margin: 8px 0; }
+    .price small { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+    .features { margin: 14px 0; padding: 0; list-style: none; display:grid; gap: 9px; color: #cbd5e1; font-size: 14px; }
+    .features li:before { content: "✓"; color: var(--cyan); font-weight: 900; margin-right: 8px; }
+    .future-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .future-item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 16px; }
+    .future-item b { display:block; margin-bottom: 6px; }
+    .future-item span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .privacy-note {
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      background: rgba(22,163,74,.10);
+      border: 1px solid rgba(22,163,74,.22);
+      color: #dcfce7;
+      border-radius: 18px;
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      background: rgba(2,6,23,.72);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      place-items: center;
+    }
+    .modal-backdrop.active { display:grid; }
+    .modal {
+      width: min(560px, 100%);
+      background: #fff;
+      color: var(--text-dark);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .modal-head { padding: 22px; border-bottom: 1px solid var(--border-light); display:flex; justify-content:space-between; gap: 14px; align-items:flex-start; }
+    .modal-head h2 { margin:0; letter-spacing:-.035em; }
+    .modal-body { padding: 22px; color: var(--muted-dark); line-height:1.55; }
+    .modal-foot { padding: 18px 22px 22px; display:flex; flex-wrap:wrap; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      z-index: 200;
+      left: 50%;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 800;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: none;
+      background: rgba(7,17,31,.88);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      gap: 10px;
+    }
+    .mobile-bar .btn { flex: 1; padding: 10px 8px; font-size: 13px; }
+
+    .switch-wrap { display:flex; align-items:center; gap: 10px; color: #e2e8f0; font-weight: 800; font-size: 13px; }
+    .switch { position: relative; display:inline-block; width: 46px; height: 26px; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider { position:absolute; cursor:pointer; inset:0; background: rgba(255,255,255,.18); transition:.2s; border-radius:999px; border:1px solid rgba(255,255,255,.14); }
+    .slider:before { position:absolute; content:""; height:20px; width:20px; left:2px; bottom:2px; background:white; transition:.2s; border-radius:50%; }
+    .switch input:checked + .slider { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    footer { color: var(--muted); text-align:center; padding: 34px 18px 14px; font-size: 13px; }
+
+    @media (max-width: 980px) {
+      .hero, .main { grid-template-columns: 1fr; }
+      .side-stack { position: static; }
+      .upgrade, .future-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 14px; }
+      .topbar-inner { padding: 10px 14px; }
+      .brand img { height: 34px; }
+      .brand-sub { display: none; }
+      .top-actions .pill { display: none; }
+      .hero { padding-top: 24px; }
+      .hero-card, .side-card { border-radius: 24px; }
+      .stat-row, .mini-grid, .grid-2, .templates { grid-template-columns: 1fr; }
+      .card-head { align-items:flex-start; flex-direction: column; }
+      .action-grid { grid-template-columns: 1fr; }
+      .mobile-bar { display:flex; }
+      .toast { width: calc(100% - 28px); text-align: center; border-radius: 16px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding:0; }
+      .topbar, .hero, .builder-card, .side-stack, .upgrade-section, .future-section, .mobile-bar, footer { display:none !important; }
+      .main { display:block; }
+      .wrap { max-width: none; padding:0; }
+      .card { box-shadow:none; border:0; }
+      .output-box { background:#fff; color:#000; border:0; max-height:none; white-space:pre-wrap; }
+      .card-head { border:0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="data:image/jpeg;base64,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" alt="QMSPilot logo" />
+        <div class="brand-copy">
+          <div class="brand-title">Perfect Prompt Studio</div>
+          <div class="brand-sub">Powered by QMSPilot</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill">AI Productivity Microtool</span>
+        <label class="switch-wrap" title="Demo the unlocked Pro experience">
+          <span>Pro Demo</span>
+          <span class="switch"><input id="proToggle" type="checkbox"><span class="slider"></span></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="pill">Built for creators, consultants, teams, and operators</span>
+        <h1>Build better prompts. Get better AI results.</h1>
+        <p class="lead">Turn rough ideas into structured, copy-ready prompts for ChatGPT, Claude, Gemini, Copilot, and other AI tools. Designed like a serious SaaS product, ready for Vercel deployment, Capacitor migration, and future mobile app growth.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="scrollToBuilder()">Start Building</button>
+          <button class="btn btn-ghost" onclick="loadTemplate('HTML App Builder')">Use App Builder Template</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="fieldCount">0/13</b><span>Fields completed</span></div>
+          <div class="stat"><b id="libraryCountHero">0</b><span>Saved prompts</span></div>
+          <div class="stat"><b>Local</b><span>No account required</span></div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <div class="score-card">
+          <div class="score-head">
+            <div>
+              <div class="score-number" id="scoreNumber">0</div>
+              <div class="score-label" id="scoreLabel">Weak</div>
+            </div>
+            <span class="pro-badge">Prompt Quality</span>
+          </div>
+          <div class="bar"><div class="bar-fill" id="scoreBar"></div></div>
+          <div class="tip" id="scoreTip">Start by adding the task, purpose, audience, role, and output format.</div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><b>Fast</b><span>Generate structured prompts in seconds.</span></div>
+          <div class="mini"><b>Useful</b><span>Built for real work, not generic filler.</span></div>
+          <div class="mini"><b>Private</b><span>Prompts save locally in this version.</span></div>
+          <div class="mini"><b>Scalable</b><span>Ready for Supabase and billing later.</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="main" id="builder">
+      <div class="card builder-card">
+        <div class="card-head">
+          <div>
+            <h2>Prompt Builder</h2>
+            <p>Start with a template or build from scratch. The more complete the input, the better the AI output.</p>
+          </div>
+          <button class="btn btn-light btn-small" onclick="generatePrompt()">Generate</button>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>Starter Templates</summary>
+            <div class="fieldset">
+              <div class="templates" id="templateGrid"></div>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Basics</summary>
+            <div class="fieldset">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="title">Prompt Title</label>
+                  <input id="title" data-field placeholder="Example: QMSPilot LinkedIn Sales Post" />
+                  <p class="help">Use a clear title so it is easy to save and find later.</p>
+                </div>
+                <div class="field">
+                  <label for="platform">Platform or Use Case</label>
+                  <input id="platform" data-field placeholder="LinkedIn, email, ChatGPT, app development, audit prep..." />
+                  <p class="help">Tell the AI where the output will be used.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="task">What do you want the AI to create?</label>
+                <textarea id="task" data-field placeholder="Describe the exact thing you want created."></textarea>
+              </div>
+              <div class="field">
+                <label for="purpose">Purpose or Goal</label>
+                <textarea id="purpose" data-field placeholder="What should this help accomplish?"></textarea>
+              </div>
+              <div class="field">
+                <label for="audience">Target Audience</label>
+                <input id="audience" data-field placeholder="Small business owners, quality managers, shop floor leaders..." />
+              </div>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Output Style</summary>
+            <div class="fieldset">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="role">AI Role / Persona</label>
+                  <select id="role" data-field>
+                    <option value="">Choose a role...</option>
+                    <option>Expert Copywriter</option><option>SaaS Product Designer</option><option>Quality Engineer</option><option>Business Consultant</option><option>Market Researcher</option><option>Social Media Strategist</option><option>Software Developer</option><option>Executive Coach</option><option>Technical Writer</option>
+                  </select>
+                  <div class="chips" data-target="role"></div>
+                </div>
+                <div class="field">
+                  <label for="tone">Tone or Style</label>
+                  <select id="tone" data-field>
+                    <option value="">Choose a tone...</option>
+                    <option>Professional</option><option>Persuasive</option><option>Friendly</option><option>Executive</option><option>Direct</option><option>Technical</option><option>Inspirational</option><option>Conversational</option><option>Premium Brand Voice</option>
+                  </select>
+                  <div class="chips" data-target="tone"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="format">Desired Output Format</label>
+                <select id="format" data-field>
+                  <option value="">Choose a format...</option>
+                  <option>Step-by-step guide</option><option>Table</option><option>Social media post</option><option>Email</option><option>HTML app</option><option>Business plan</option><option>Checklist</option><option>Script</option><option>Report</option><option>Prompt only</option>
+                </select>
+                <div class="chips" data-target="format"></div>
+              </div>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Details, Context, and Guardrails</summary>
+            <div class="fieldset">
+              <div class="field">
+                <label for="details">Required Details</label>
+                <textarea id="details" data-field placeholder="List the must-have items, sections, facts, wording, features, constraints, or examples."></textarea>
+              </div>
+              <div class="field">
+                <label for="context">Context or Background</label>
+                <textarea id="context" data-field placeholder="Give the AI important background so it understands the situation."></textarea>
+              </div>
+              <div class="field">
+                <label for="examples">Examples to Consider</label>
+                <textarea id="examples" data-field placeholder="Paste or describe examples, scenarios, references, or sample language."></textarea>
+              </div>
+              <div class="field">
+                <label for="avoid">What should the AI avoid?</label>
+                <textarea id="avoid" data-field placeholder="Avoid generic wording, unsupported claims, hype, legal risk, broken code, long filler..."></textarea>
+              </div>
+              <div class="field">
+                <label for="finalInstruction">Final Instruction</label>
+                <textarea id="finalInstruction" data-field placeholder="Example: Create a complete, polished response that is practical, specific, and ready to use."></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <aside class="side-stack">
+        <div class="card dark">
+          <div class="card-head">
+            <div>
+              <h2>Generated Prompt</h2>
+              <p>Copy-ready output appears here.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="output-box" id="output"><div class="empty-output">Your generated prompt will appear here.</div></div>
+            <div class="action-grid" style="margin-top:14px;">
+              <button class="btn btn-primary wide" onclick="generatePrompt()">Generate Prompt</button>
+              <button class="btn btn-light" onclick="copyPrompt()">Copy</button>
+              <button class="btn btn-light" onclick="saveCurrentDraft()">Save Draft</button>
+              <button class="btn btn-light" onclick="loadCurrentDraft()">Load Draft</button>
+              <button class="btn btn-light" onclick="printPrompt()">Print / PDF</button>
+              <button class="btn btn-light" onclick="exportTxt()">Export .txt <span class="pro-badge">Pro</span></button>
+              <button class="btn btn-danger wide" onclick="clearForm()">Clear Form</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Saved Prompt Library <span class="pro-badge">Pro</span></h2>
+              <p id="librarySub">Free version supports one saved draft. Pro unlocks unlimited library use.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label for="librarySearch">Search Library</label>
+              <input id="librarySearch" placeholder="Search saved prompts..." oninput="renderLibrary()" />
+            </div>
+            <button class="btn btn-dark" style="width:100%;" onclick="saveToLibrary()">Save Generated Prompt</button>
+            <div class="library-list" id="libraryList"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card dark upgrade-section" style="margin-top:22px;">
+      <div class="card-head">
+        <div>
+          <h2>Perfect Prompt Studio Pro</h2>
+          <p>Soft paywall demo structure for future Lemon Squeezy, Stripe, or RevenueCat integration.</p>
+        </div>
+        <span class="pro-badge">Front-end demo paywall</span>
+      </div>
+      <div class="card-body">
+        <div class="upgrade">
+          <div class="price-card">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <ul class="features">
+              <li>Build prompts</li><li>Copy prompt</li><li>Save one draft</li><li>Print prompt</li><li>Local device storage</li>
+            </ul>
+            <button class="btn btn-ghost" onclick="showToast('You are using the Free local version.')">Start Free</button>
+          </div>
+          <div class="price-card featured">
+            <span class="pro-badge">Best Value</span>
+            <h3>Pro</h3>
+            <div class="price">$4.99<small>/month</small></div>
+            <ul class="features">
+              <li>Unlimited saved prompts</li><li>Export prompt files</li><li>Advanced scoring tips</li><li>Industry prompt packs</li><li>Prompt history</li>
+            </ul>
+            <button class="btn btn-primary" onclick="handleUpgradeClick('Pro')">Upgrade to Pro</button>
+          </div>
+          <div class="price-card">
+            <h3>Team</h3>
+            <div class="price">$14.99<small>/month</small></div>
+            <ul class="features">
+              <li>Team prompt templates</li><li>Team workspace</li><li>Cloud sync</li><li>Admin controls</li><li>Shared libraries</li>
+            </ul>
+            <button class="btn btn-ghost" onclick="handleUpgradeClick('Team')">Team Access</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card dark future-section" style="margin-top:22px;">
+      <div class="card-head">
+        <div>
+          <h2>Built for what comes next</h2>
+          <p>A clean local microtool today. Structured for true SaaS and mobile app readiness tomorrow.</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="future-grid">
+          <div class="future-item"><b>Vercel Ready</b><span>Single index.html file can be deployed from GitHub with no build step.</span></div>
+          <div class="future-item"><b>Capacitor Ready</b><span>Mobile-first layout, large tap targets, and no external dependencies.</span></div>
+          <div class="future-item"><b>Supabase Ready</b><span>Local prompt and draft data is organized for future database migration.</span></div>
+          <div class="future-item"><b>Auth Ready</b><span>Free and Pro states are separated for future user accounts.</span></div>
+          <div class="future-item"><b>Billing Ready</b><span>Upgrade handlers are prepared for Lemon Squeezy, Stripe, or RevenueCat.</span></div>
+          <div class="future-item"><b>Team Ready</b><span>Library and template sections can evolve into shared workspaces.</span></div>
+        </div>
+        <div class="privacy-note" style="margin-top:16px;"><strong>Privacy note:</strong><span>Your prompts are saved locally on your device in this version. No account is required for the free local version.</span></div>
+      </div>
+    </section>
+
+    <footer>© 2026 QMSPilot. Built for better AI execution.</footer>
+  </main>
+
+  <div class="mobile-bar">
+    <button class="btn btn-primary" onclick="generatePrompt()">Generate</button>
+    <button class="btn btn-light" onclick="copyPrompt()">Copy</button>
+    <button class="btn btn-ghost" onclick="saveCurrentDraft()">Save</button>
+  </div>
+
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="upgradeTitle">Unlock Pro</h2><p style="margin:6px 0 0;color:#64748b;">This is a front-end demo paywall.</p></div>
+        <button class="btn btn-light btn-small" onclick="closeUpgradeModal()">Close</button>
+      </div>
+      <div class="modal-body" id="upgradeBody">
+        Pro features are structured for future subscription validation. Turn on Pro Demo mode to preview the unlocked experience.
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" onclick="enableProDemo()">Enable Pro Demo</button>
+        <button class="btn btn-light" onclick="closeUpgradeModal()">Not Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved.</div>
+
+  <script>
+    // Perfect Prompt Studio by QMSPilot
+    // Future integration points:
+    // - Supabase: replace localStorage saves with table rows for users, prompts, templates, and teams.
+    // - Authentication: validate current user before syncing cloud library.
+    // - Lemon Squeezy / Stripe / RevenueCat: replace demo Pro toggle with real subscription validation.
+    // - Capacitor: wrap this index.html inside a Capacitor app and map exports/shares to native APIs.
+
+    const fields = ['title','task','purpose','audience','role','tone','platform','details','avoid','format','context','examples','finalInstruction'];
+    const storageKeys = { draft: 'pps_current_draft_v1', library: 'pps_prompt_library_v1', pro: 'pps_demo_pro_v1' };
+    let generatedPrompt = '';
+
+    const chipValues = {
+      role: ['Expert Copywriter','SaaS Product Designer','Quality Engineer','Business Consultant','Market Researcher','Social Media Strategist','Software Developer','Executive Coach','Technical Writer'],
+      tone: ['Professional','Persuasive','Friendly','Executive','Direct','Technical','Inspirational','Conversational','Premium Brand Voice'],
+      format: ['Step-by-step guide','Table','Social media post','Email','HTML app','Business plan','Checklist','Script','Report','Prompt only']
+    };
+
+    const templates = {
+      'Social Media Post': {
+        title:'Professional Social Media Post', role:'Social Media Strategist', tone:'Professional', format:'Social media post', platform:'LinkedIn, Facebook, or Instagram',
+        task:'Create a polished social media post that explains the value of the product, service, or idea.', purpose:'Drive engagement, build trust, and encourage the audience to take action.', audience:'Business owners, operators, quality professionals, or potential customers.',
+        details:'Include a strong hook, practical value, clear CTA, and 5 relevant hashtags.', avoid:'Avoid generic hype, unsupported claims, and filler.', finalInstruction:'Create a complete post that sounds professional, clear, and ready to publish.'
+      },
+      'Business Email': { title:'Professional Business Email', role:'Expert Copywriter', tone:'Professional', format:'Email', platform:'Gmail or Outlook', task:'Write a clear business email.', purpose:'Communicate professionally and move the conversation forward.', audience:'Customer, prospect, vendor, coworker, or leader.', details:'Include a clear subject line, concise body, and professional closing.', avoid:'Avoid sounding robotic, desperate, or overly long.', finalInstruction:'Create a polished email that is ready to send.' },
+      'Market Research': { title:'Market Research Request', role:'Market Researcher', tone:'Executive', format:'Report', platform:'ChatGPT research workflow', task:'Research a market, product, company, or opportunity.', purpose:'Understand demand, competitors, pricing, risks, and realistic opportunity.', audience:'Founder or business decision maker.', details:'Include market size signals, target customers, competitors, pricing, risks, and go-to-market ideas.', avoid:'Avoid unsupported claims and vague assumptions.', finalInstruction:'Create a practical research report with clear takeaways and recommended next steps.' },
+      'HTML App Builder': { title:'Single-File HTML App Builder', role:'Software Developer', tone:'Technical', format:'HTML app', platform:'GitHub, Vercel, Capacitor', task:'Create a complete single-file HTML application.', purpose:'Build a polished microtool that can be deployed on Vercel and later migrated into Capacitor.', audience:'Founder, developer, SaaS user, or business team.', details:'Use HTML, CSS, and vanilla JavaScript. Include localStorage, mobile-first layout, polished UI, clean buttons, and no broken features.', avoid:'Avoid frameworks, external dependencies, rough prototype design, and unfinished placeholders.', finalInstruction:'Return only the complete index.html code. Make it polished, production-style, and demo-ready.' },
+      'Quality Management SOP': { title:'Quality Management SOP', role:'Quality Engineer', tone:'Technical', format:'Step-by-step guide', platform:'QMS documentation', task:'Create a quality management standard operating procedure.', purpose:'Define a repeatable process that can support ISO-style objective evidence.', audience:'Quality, operations, supervisors, and auditors.', details:'Include purpose, scope, responsibilities, procedure steps, records, revision control, and audit evidence.', avoid:'Avoid vague language and procedures that cannot be verified.', finalInstruction:'Create a professional SOP that is practical for a small to mid-sized business.' },
+      'Corrective Action / 5-Why': { title:'Corrective Action and 5-Why', role:'Quality Engineer', tone:'Direct', format:'Checklist', platform:'NCR, CAPA, audit response', task:'Create a structured corrective action and 5-Why analysis.', purpose:'Identify root cause, containment, corrective action, owner, due date, and verification of effectiveness.', audience:'Quality, engineering, operations, and leadership.', details:'Include problem statement, containment, 5 whys, root cause, corrective actions, owners, dates, and effectiveness check.', avoid:'Avoid blaming people or stopping at symptoms.', finalInstruction:'Create a clear, audit-ready corrective action structure.' },
+      'Sales Pitch': { title:'Sales Pitch', role:'Business Consultant', tone:'Persuasive', format:'Script', platform:'Sales call, LinkedIn, or website', task:'Create a sales pitch for a product or service.', purpose:'Explain the value clearly and create interest from a realistic prospect.', audience:'Small to mid-sized business decision makers.', details:'Include pain point, solution, proof-style language, offer, and CTA.', avoid:'Avoid exaggerated promises and vague buzzwords.', finalInstruction:'Create a confident, practical sales pitch that sounds human and credible.' },
+      'Product Description': { title:'Product Description', role:'Expert Copywriter', tone:'Premium Brand Voice', format:'Product description', platform:'Website, marketplace, or store page', task:'Write a product description.', purpose:'Make the product clear, valuable, and easy to understand.', audience:'Potential buyers evaluating the product.', details:'Include benefits, features, use cases, and a CTA.', avoid:'Avoid unsupported claims and cluttered wording.', finalInstruction:'Create a polished product description ready to publish.' },
+      'Podcast Script': { title:'Podcast Interview Script', role:'Technical Writer', tone:'Conversational', format:'Script', platform:'HeyGen, podcast, or video', task:'Create a podcast-style interview script.', purpose:'Tell a strong story and explain the value of the topic.', audience:'Business audience, founders, or general listeners.', details:'Include host questions, founder answers, natural transitions, and closing CTA.', avoid:'Avoid stiff corporate language and long monologues.', finalInstruction:'Create a natural, professional script with clear timing and flow.' },
+      'Professional LinkedIn Comment': { title:'LinkedIn Comment', role:'Social Media Strategist', tone:'Professional', format:'Social media post', platform:'LinkedIn comment', task:'Write a short professional comment on a LinkedIn post.', purpose:'Add value, support the conversation, and represent the brand well.', audience:'LinkedIn professionals and potential business contacts.', details:'Keep it concise, credible, and relevant. Mention QMSPilot only if it fits naturally.', avoid:'Avoid selling too hard, sounding spammy, or repeating the original post.', finalInstruction:'Create a polished comment that sounds human and professional.' }
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function value(id){ return ($(id)?.value || '').trim(); }
+    function isPro(){ return localStorage.getItem(storageKeys.pro) === 'true'; }
+
+    function init(){
+      renderChips(); renderTemplates(); renderLibrary(); updateScore();
+      $('proToggle').checked = isPro();
+      $('proToggle').addEventListener('change', e => { localStorage.setItem(storageKeys.pro, e.target.checked ? 'true' : 'false'); renderLibrary(); showToast(e.target.checked ? 'Pro Demo enabled.' : 'Pro Demo disabled.'); });
+      fields.forEach(id => $(id).addEventListener('input', updateScore));
+      fields.forEach(id => $(id).addEventListener('change', updateScore));
+    }
+
+    function renderChips(){
+      Object.entries(chipValues).forEach(([target, values]) => {
+        const wrap = document.querySelector(`[data-target="${target}"]`);
+        wrap.innerHTML = values.map(v => `<button type="button" class="chip" onclick="setField('${target}', '${escapeAttr(v)}')">${v}</button>`).join('');
+      });
+    }
+
+    function renderTemplates(){
+      const grid = $('templateGrid');
+      grid.innerHTML = Object.keys(templates).map(name => `<button type="button" class="template-card" onclick="loadTemplate('${escapeAttr(name)}')"><b>${name}</b><span>${templates[name].task}</span></button>`).join('');
+    }
+
+    function setField(id, val){ $(id).value = val; updateScore(); showToast(`${val} selected.`); }
+    function escapeAttr(str){ return String(str).replace(/'/g, "&#39;").replace(/"/g, '&quot;'); }
+
+    function loadTemplate(name){
+      const t = templates[name]; if(!t) return;
+      fields.forEach(id => { if(t[id] !== undefined) $(id).value = t[id]; });
+      generatePrompt(); updateScore(); scrollToBuilder(); showToast(`${name} template loaded.`);
+    }
+
+    function collectData(){ const data = {}; fields.forEach(id => data[id] = value(id)); return data; }
+
+    function generatePrompt(){
+      const d = collectData();
+      generatedPrompt = `Act as:\n${d.role || '[AI role / persona]'}\n\nTask:\n${d.task || '[What the user wants created]'}\n\nPurpose:\n${d.purpose || '[Purpose or goal]'}\n\nAudience:\n${d.audience || '[Target audience]'}\n\nTone and Style:\n${d.tone || '[Tone or style]'}\n\nUse Case or Platform:\n${d.platform || '[Platform or use case]'}\n\nRequired Details:\n${d.details || '[Required details]'}\n\nOutput Format:\n${d.format || '[Desired output format]'}\n\nContext:\n${d.context || '[Background or context]'}\n\nExamples:\n${d.examples || '[Examples or references]'}\n\nAvoid:\n${d.avoid || '[Things to avoid]'}\n\nFinal Instruction:\n${d.finalInstruction || 'Create a complete, polished, useful response using the information above. Be specific, practical, and professional. Avoid generic filler. Prioritize clarity, usefulness, and execution quality.'}`;
+      $('output').textContent = generatedPrompt;
+      updateScore();
+      showToast('Prompt generated.');
+    }
+
+    async function copyPrompt(){
+      if(!generatedPrompt) generatePrompt();
+      try { await navigator.clipboard.writeText(generatedPrompt); showToast('Prompt copied.'); }
+      catch(e){ fallbackCopy(generatedPrompt); }
+    }
+
+    function fallbackCopy(text){
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Prompt copied.');
+    }
+
+    function saveCurrentDraft(){
+      localStorage.setItem(storageKeys.draft, JSON.stringify({ data: collectData(), savedAt: new Date().toISOString(), prompt: generatedPrompt }));
+      showToast('Draft saved locally.');
+    }
+
+    function loadCurrentDraft(){
+      const raw = localStorage.getItem(storageKeys.draft);
+      if(!raw) return showToast('No draft found.');
+      const saved = JSON.parse(raw);
+      fields.forEach(id => { if(saved.data && saved.data[id] !== undefined) $(id).value = saved.data[id]; });
+      generatedPrompt = saved.prompt || '';
+      if(generatedPrompt) $('output').textContent = generatedPrompt; else generatePrompt();
+      updateScore(); showToast('Draft loaded.');
+    }
+
+    function saveToLibrary(){
+      if(!generatedPrompt) generatePrompt();
+      let library = getLibrary();
+      if(!isPro() && library.length >= 1){ return openUpgradeModal('Unlimited saved prompts are a Pro feature. Free users can save one library prompt. Enable Pro Demo to preview unlimited saves.'); }
+      const d = collectData();
+      library.unshift({ id: cryptoId(), title: d.title || 'Untitled Prompt', date: new Date().toISOString(), data: d, prompt: generatedPrompt });
+      localStorage.setItem(storageKeys.library, JSON.stringify(library));
+      renderLibrary(); showToast('Prompt saved to library.');
+    }
+
+    function getLibrary(){ try { return JSON.parse(localStorage.getItem(storageKeys.library) || '[]'); } catch { return []; } }
+
+    function renderLibrary(){
+      const list = $('libraryList');
+      const query = ($('librarySearch')?.value || '').toLowerCase();
+      let library = getLibrary();
+      const total = library.length;
+      $('libraryCountHero').textContent = String(total);
+      $('librarySub').textContent = isPro() ? 'Pro Demo enabled. Unlimited library features are unlocked for demos.' : 'Free version supports one saved library prompt. Pro unlocks unlimited library use.';
+      const filtered = library.filter(item => (item.title + ' ' + item.prompt).toLowerCase().includes(query));
+      if(!filtered.length){ list.innerHTML = `<div class="empty-state">No saved prompts yet. Generate a prompt, then save it to your local library.</div>`; return; }
+      list.innerHTML = filtered.map(item => `<div class="library-item"><h3>${escapeHtml(item.title)}</h3><p>${new Date(item.date).toLocaleString()} · ${item.prompt.length} characters</p><div class="library-actions"><button class="btn btn-light btn-small" onclick="loadLibraryItem('${item.id}')">Load</button><button class="btn btn-light btn-small" onclick="copyLibraryItem('${item.id}')">Copy</button><button class="btn btn-danger btn-small" onclick="deleteLibraryItem('${item.id}')">Delete</button></div></div>`).join('');
+    }
+
+    function loadLibraryItem(id){
+      const item = getLibrary().find(x => x.id === id); if(!item) return;
+      fields.forEach(fid => { if(item.data && item.data[fid] !== undefined) $(fid).value = item.data[fid]; });
+      generatedPrompt = item.prompt; $('output').textContent = generatedPrompt; updateScore(); showToast('Saved prompt loaded.'); scrollToBuilder();
+    }
+    function copyLibraryItem(id){ const item = getLibrary().find(x => x.id === id); if(!item) return; navigator.clipboard.writeText(item.prompt).then(()=>showToast('Saved prompt copied.')).catch(()=>fallbackCopy(item.prompt)); }
+    function deleteLibraryItem(id){ localStorage.setItem(storageKeys.library, JSON.stringify(getLibrary().filter(x => x.id !== id))); renderLibrary(); showToast('Prompt deleted.'); }
+
+    function exportTxt(){
+      if(!isPro()) return openUpgradeModal('Exporting .txt files is a Pro feature. Enable Pro Demo to preview export behavior.');
+      if(!generatedPrompt) generatePrompt();
+      const name = (value('title') || 'perfect-prompt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.txt';
+      const blob = new Blob([generatedPrompt], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('TXT exported.');
+    }
+
+    function printPrompt(){ if(!generatedPrompt) generatePrompt(); window.print(); }
+
+    function clearForm(){
+      if(!confirm('Clear the form and generated prompt?')) return;
+      fields.forEach(id => $(id).value = ''); generatedPrompt = ''; $('output').innerHTML = '<div class="empty-output">Your generated prompt will appear here.</div>'; updateScore(); showToast('Form cleared.');
+    }
+
+    function updateScore(){
+      const completed = fields.filter(id => value(id).length > 0).length;
+      const richness = ['task','purpose','details','context','avoid','finalInstruction'].reduce((sum,id)=> sum + Math.min(value(id).length, 240), 0);
+      const base = Math.round((completed / fields.length) * 70);
+      const depth = Math.round(Math.min(richness / 1440, 1) * 30);
+      const score = Math.min(100, base + depth);
+      $('fieldCount').textContent = `${completed}/${fields.length}`;
+      $('scoreNumber').textContent = String(score);
+      $('scoreBar').style.width = score + '%';
+      let label = 'Weak', tip = 'Start by adding the task, purpose, audience, role, and output format.';
+      if(score >= 90){ label = 'Elite'; tip = 'Elite prompt. Ready to copy and use. Add examples only if you want even tighter results.'; }
+      else if(score >= 75){ label = 'Strong'; tip = 'Strong prompt. Add examples or extra context for even better results.'; }
+      else if(score >= 40){ label = 'Good'; tip = 'Good start. Add required details, guardrails, and a sharper final instruction.'; }
+      $('scoreLabel').textContent = label; $('scoreTip').textContent = tip;
+    }
+
+    function openUpgradeModal(message){ $('upgradeBody').textContent = message; $('upgradeModal').classList.add('active'); }
+    function closeUpgradeModal(){ $('upgradeModal').classList.remove('active'); }
+    function enableProDemo(){ localStorage.setItem(storageKeys.pro, 'true'); $('proToggle').checked = true; renderLibrary(); closeUpgradeModal(); showToast('Pro Demo enabled.'); }
+    function handleUpgradeClick(plan){ openUpgradeModal(`${plan} checkout is ready for future billing integration. Connect this button to Lemon Squeezy, Stripe, or RevenueCat when subscriptions are active.`); }
+
+    function showToast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2200); }
+    function cryptoId(){ return (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
+    function escapeHtml(str){ return String(str).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+    function scrollToBuilder(){ $('builder').scrollIntoView({ behavior:'smooth', block:'start' }); }
+
+    init();
+  </script>
+</body>
+</html>
